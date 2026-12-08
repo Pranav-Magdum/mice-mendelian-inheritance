@@ -87162,8 +87162,11 @@ to display-phenotype
 end
 
 to make-F1-generation
-  if not any? turtles [user-message "First you need to press 'setup' to generate parents." stop]
-  if count turtles > 100  [user-message "Too much population! Press 'setup' to start a new experiment ." stop]
+  if not (is-turtle? parent1 and is-turtle? parent2) [
+    user-message "First you need to press 'setup' to generate parents."
+    stop
+  ]
+  if count turtles > 100 [user-message "Too much population! Press 'setup' to start a new experiment." stop]
   repeat number-of-offspring [
     create-mice 1 [
       let male-gamete one-of
@@ -87176,41 +87179,47 @@ to make-F1-generation
       set size 3
       display-phenotype
       set generation "F1"
+      ifelse color = 4
+        [set number-of-dark-offspring number-of-dark-offspring + 1]
+        [set number-of-light-offspring number-of-light-offspring + 1]
     ]
   ]
-  set number-of-dark-offspring number-of-dark-offspring + count mice with [generation = "F1" and color = 4 ]
-  set number-of-light-offspring number-of-light-offspring + count mice with [generation = "F1" and color = 9 ]
   tick
 end
 
 to run-an-experiment
-  if not any? turtles [user-message "First you need to press 'setup' to generate parents." stop]
+  if not (is-turtle? parent1 and is-turtle? parent2) [
+    user-message "First you need to press 'setup' to generate parents."
+    stop
+  ]
+  if count turtles > 100 [user-message "Too much population! Press 'setup' to start a new experiment." stop]
   if experiment-done? [user-message "Your experiment is over. Press 'setup' again to start a new experiment." stop]
   repeat number-of-trials [
     set trial-number trial-number + 1
     ask patch 12 15 [ set plabel (word "trial number: " trial-number)]
     make-F1-generation
     if trial-number < number-of-trials [ wait 0.1 ask mice with [generation = "F1"][die]]
-
-    set experiment-done? True
   ]
+  set experiment-done? True
 end
 
 to display-parent-genotypes
-  if not any? turtles [user-message "First you need to press 'setup' to generate parents." stop]
+  if not (is-turtle? parent1 and is-turtle? parent2) [
+    user-message "First you need to press 'setup' to generate parents."
+    stop
+  ]
   ask patch -7 13 [set plabel [genotype] of parent1]
   ask patch 7 13 [set plabel [genotype] of parent2]
 end
 
 to-report dark-denominator
-  ifelse count turtles with [color = 9 and generation = "F1"] > 0
-  [report number-of-light-offspring / number-of-dark-offspring]
+  ifelse number-of-light-offspring > 0
+  [report number-of-dark-offspring / number-of-light-offspring]
   [report "N/A"]
-
 end
 
 to-report light-numerator
-  ifelse count turtles with [color = 9 and generation = "F1"] > 0
+  ifelse number-of-light-offspring > 0
   [report "1"]
   [report "N/A"]
 end
