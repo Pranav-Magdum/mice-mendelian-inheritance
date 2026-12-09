@@ -87117,6 +87117,7 @@ to setup
     stop
   ]
   clear-all
+  clear-all-plots
   make-parent1
   make-parent2
   ask mice [display-phenotype]
@@ -87207,6 +87208,11 @@ to run-an-experiment
     set trial-number trial-number + 1
     ask patch 12 15 [ set plabel (word "trial number: " trial-number)]
     make-F1-generation
+    if number-of-light-offspring > 0 [
+      set-current-plot "Cumulative dark / light ratio"
+      set-current-plot-pen "ratio"
+      plotxy trial-number (number-of-dark-offspring / number-of-light-offspring)
+    ]
     if trial-number < number-of-trials [ wait 0.1 ask mice with [generation = "F1"][die]]
   ]
   set experiment-done? True
@@ -87461,6 +87467,25 @@ TEXTBOX
 20
 0.0
 1
+
+PLOT
+195
+400
+750
+650
+Cumulative dark / light ratio
+Completed trial
+Dark / light offspring
+0.0
+100.0
+0.0
+4.0
+true
+false
+"" ""
+PENS
+"ratio" 1.0 0 -16777216 true "" ""
+
 
 @#$#@#$#@
 ## WHAT IS IT?

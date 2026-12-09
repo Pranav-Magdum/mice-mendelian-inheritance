@@ -18,3 +18,7 @@ Choose each parent phenotype (dark or light), then select a genotype (`AA`, `Aa`
 3. Under **Build and deployment → Source**, choose **Deploy from a branch**.
 4. Select `main` and `/ (root)`, then click **Save**.
 5. Your playable simulation will be live at `https://<your-username>.github.io/<repo-name>/`.
+
+## Experiment plot
+
+Press **Run an Experiment** to plot the cumulative dark-to-light offspring ratio after each completed trial. The x-axis shows completed trials; a point is omitted while the cumulative light-offspring count is zero. Press **Setup** to reset the plot and start a new experiment.
