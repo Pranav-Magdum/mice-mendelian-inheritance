@@ -367,7 +367,7 @@ PLOT
 195
 400
 750
-650
+760
 Cumulative dark / light ratio
 Completed trial
 Dark / light offspring

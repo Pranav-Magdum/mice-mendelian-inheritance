@@ -22,3 +22,5 @@ Choose each parent phenotype (dark or light), then select a genotype (`AA`, `Aa`
 ## Experiment plot
 
 Press **Run an Experiment** to plot the cumulative dark-to-light offspring ratio after each completed trial. The x-axis shows completed trials; a point is omitted while the cumulative light-offspring count is zero. Press **Setup** to reset the plot and start a new experiment.
+
+The ratio chart has additional vertical space so its automatically scaled y-axis can show more labeled tick marks.
