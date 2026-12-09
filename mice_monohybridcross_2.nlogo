@@ -7,28 +7,35 @@ globals [parent1 parent2
 ]
 
 to setup
+  if not valid-parent-genotypes? [
+    user-message "Choose AA or Aa for dark parents, and aa for light parents; or choose Random."
+    stop
+  ]
   clear-all
   make-parent1
   make-parent2
   ask mice [display-phenotype]
   set trial-number 0
   set experiment-done? False
-  ask patch -7 13 [set plabel ""]
-  ask patch 7 13 [set plabel ""]
+  ask patch -7 13 [set plabel [genotype] of parent1]
+  ask patch 7 13 [set plabel [genotype] of parent2]
   reset-ticks
+end
+
+to-report valid-parent-genotypes?
+  report (genotype-of-male-parent = "Random" or
+    (color-of-male-parent = "dark" and member? genotype-of-male-parent ["AA" "Aa"]) or
+    (color-of-male-parent = "light" and genotype-of-male-parent = "aa")) and
+    (genotype-of-female-parent = "Random" or
+    (color-of-female-parent = "dark" and member? genotype-of-female-parent ["AA" "Aa"]) or
+    (color-of-female-parent = "light" and genotype-of-female-parent = "aa"))
 end
 
 to make-parent1
   create-mice 1 [
-   set shape "mouse"
+    set shape "mouse"
     set size 5
-    if color-of-male-parent = "dark" [
-      ifelse random 2 = 0 [set genotype "AA"]
-      [set genotype "Aa"]
-    ]
-    if color-of-male-parent = "light" [
-      set genotype "aa"
-    ]
+    set genotype choose-genotype genotype-of-male-parent color-of-male-parent
     set label "male"
     setxy -7 10
     set parent1 self
@@ -37,17 +44,19 @@ end
 
 to make-parent2
   create-mice 1 [
-   set shape "mouse"
+    set shape "mouse"
     set size 5
-    if color-of-female-parent = "dark" [
-      ifelse random 2 = 0 [set genotype "AA"]
-      [set genotype "Aa"]
-    ]
-    if color-of-female-parent = "light" [set genotype "aa"]
+    set genotype choose-genotype genotype-of-female-parent color-of-female-parent
     set label "female"
     setxy 7 10
     set parent2 self
   ]
+end
+
+to-report choose-genotype [selection phenotype]
+  if selection != "Random" [report selection]
+  if phenotype = "light" [report "aa"]
+  report one-of ["AA" "Aa"]
 end
 
 to display-phenotype
@@ -148,9 +157,9 @@ ticks
 
 BUTTON
 15
-110
+210
 175
-144
+244
 NIL
 setup
 NIL
@@ -165,9 +174,9 @@ NIL
 
 BUTTON
 15
-210
+260
 175
-244
+294
 NIL
 make-F1-generation
 NIL
@@ -200,11 +209,31 @@ color-of-female-parent
 "light" "dark"
 1
 
+CHOOSER
+15
+110
+174
+155
+genotype-of-male-parent
+genotype-of-male-parent
+"Random" "AA" "Aa" "aa"
+0
+
+CHOOSER
+15
+160
+175
+205
+genotype-of-female-parent
+genotype-of-female-parent
+"Random" "AA" "Aa" "aa"
+0
+
 SLIDER
 15
-170
+305
 175
-203
+338
 number-of-offspring
 number-of-offspring
 0
@@ -217,9 +246,9 @@ HORIZONTAL
 
 BUTTON
 15
-305
+400
 175
-339
+434
 NIL
 run-an-experiment
 NIL
@@ -256,9 +285,9 @@ number-of-dark-offspring
 
 SLIDER
 15
-265
+350
 175
-298
+383
 number-of-trials
 number-of-trials
 0
@@ -271,9 +300,9 @@ HORIZONTAL
 
 BUTTON
 15
-345
+445
 175
-380
+480
 NIL
 display-parent-genotypes
 T
